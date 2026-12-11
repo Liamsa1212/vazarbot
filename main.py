@@ -1,17 +1,26 @@
+"""Entrypoint for running VazarBot."""
+
+from __future__ import annotations
+
 import asyncio
 import os
-from loguru import logger
+import sys
+
 from dotenv import load_dotenv
-from bot import bot
+from loguru import logger
+
+from bot import bot, bot_config
 
 
-async def main():
+async def main() -> None:
     load_dotenv()
+    bot_config.load()
+
     token = os.getenv("DISCORD_TOKEN")
-    await bot.load_extension("cogs.notifications")
-    await bot.load_extension("cogs.popup")
-    await bot.load_extension("cogs.settings")
-    logger.debug(f"Cogs Loaded")
+    if not token:
+        logger.error("DISCORD_TOKEN is not set. Add it to your .env file or environment.")
+        sys.exit(1)
+
     await bot.start(token)
 
 

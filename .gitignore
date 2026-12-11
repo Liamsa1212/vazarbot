@@ -2,3 +2,6 @@
 .venv/
 .idea/
 *__pycache__*
+bot_config.json
+calendar_links.json
+service_account.json
